@@ -8,11 +8,62 @@
 import SwiftUI
 
 struct DetailView: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+  
+  let note: Note
+  let count: Int
+  let index: Int
+  
+  @State private var isCreditsPresented: Bool = false
+  @State private var isSettingsPresented: Bool = false
+  
+  var body: some View {
+    VStack(alignment: .center,spacing: 3){
+      
+      HeaderView()
+      
+      Spacer()
+      
+      ScrollView(.vertical){
+        Text(note.text)
+          .font(.title3)
+          .fontWeight(.bold)
+          .multilineTextAlignment(.center)
+      }
+      
+      Spacer()
+      
+      HStack(alignment: .center){
+        Image(systemName: "gear")
+          .imageScale(.large)
+          .onTapGesture {
+            isSettingsPresented.toggle()
+          }
+          .sheet(isPresented: $isSettingsPresented,
+                 content: {
+            SettingsView()
+          })
+        
+        Spacer()
+        
+        Text("\(count) / \(index + 1)")
+        
+        Spacer()
+        
+        Image(systemName: "info.circle")
+          .imageScale(.large)
+          .onTapGesture {
+            isCreditsPresented.toggle()
+          }
+          .sheet(isPresented: $isCreditsPresented,
+                 content: {
+            CreditsView()
+          })
+      }
     }
+  }
 }
 
 #Preview {
-    DetailView()
+  var sampleData: Note = Note(id: UUID(), text: "Hello, World!")
+  DetailView(note: sampleData, count: 5, index: 1)
 }

@@ -11,7 +11,9 @@ import SwiftUI
 struct gnix_notes_Watch_AppApp: App {
     var body: some Scene {
         WindowGroup {
+          NavigationView {
             ContentView()
+          }
         }
     }
 }
